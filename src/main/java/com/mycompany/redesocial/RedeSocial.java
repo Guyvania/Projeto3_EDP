@@ -10,8 +10,50 @@ import java.util.regex.*;
  */
 public class RedeSocial {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) {Scanner scanner = new Scanner(System.in);
+        GrafoRedeSocial rede = new GrafoRedeSocial();
+
+        System.out.println("=== SISTEMA DA REDE SOCIAL ===");
+
+        Pessoa ana = criarPessoaComValidacao(scanner, "Ana");
+        Pessoa joao = criarPessoaComValidacao(scanner, "João");
+        Pessoa maria = criarPessoaComValidacao(scanner, "Maria");
+        Pessoa pedro = criarPessoaComValidacao(scanner, "Pedro");
+
+        rede.addPessoa(ana);
+        rede.addPessoa(joao);
+        rede.addPessoa(maria);
+        rede.addPessoa(pedro);
+
+        System.out.println("\n-- AMIZADES --");
+        rede.addAmigos(ana, joao);
+        rede.addAmigos(ana, maria);
+        rede.addAmigos(joao, pedro);
+        rede.addAmigos(maria, pedro);
+
+        rede.mostrarRede();
+
+        System.out.println("\n-- LISTA DE AMIGOS --");
+        rede.listarAmigos(ana);
+        rede.listarAmigos(pedro);
+    }
         
+    private static Pessoa criarPessoaComValidacao(Scanner scanner, String nomePadrao) {
+        String nome;
+        String email;
+
+        do {
+            System.out.print("Nome para " + nomePadrao + ": ");
+            nome = scanner.nextLine();
+        } while (!ValidarRegex.validarNome(nome));
+
+        do {
+            System.out.print("Email para " + nome + ": ");
+            email = scanner.nextLine();
+        } while (!ValidarRegex.validarEmail(email));
+
+        return new Pessoa(nome, email);
+    }
 }
 
 /*« CLASSE PESSOA */
