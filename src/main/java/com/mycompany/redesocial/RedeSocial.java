@@ -101,5 +101,16 @@ public class RedeSocial {
                 }
             }
         }   
+    
+        public void mostrarRede() {
+            System.out.println("\n=== REDE SOCIAL ===");
+            for (Pessoa p : amizades.keySet()) {
+                System.out.print(p.getNome() + " está conectado com: ");
+                for (Pessoa friend : amizades.get(p)) {
+                    System.out.print(friend.getNome() + " ");
+                }
+                System.out.println();
+            }
+        }
     }
 }  
