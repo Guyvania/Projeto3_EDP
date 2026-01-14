@@ -36,8 +36,18 @@ public class RedeSocial {
         System.out.println("\n-- LISTA DE AMIGOS --");
         rede.listarAmigos(ana);
         rede.listarAmigos(pedro);
+
+        try {
+            rede.salvarFicheiro("rede_social.estga");
+            GrafoRedeSocial carregada = GrafoRedeSocial.recarregarFicheiro("rede_social.estga");
+            carregada.mostrarRede();
+        } catch (Exception e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+
+        scanner.close();
     }
-        
+
     private static Pessoa criarPessoaComValidacao(Scanner scanner, String nomePadrao) {
         String nome;
         String email;
