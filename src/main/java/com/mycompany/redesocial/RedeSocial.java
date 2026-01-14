@@ -4,7 +4,16 @@
 
 package com.mycompany.redesocial;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -54,4 +63,43 @@ public class RedeSocial {
             return Pattern.matches(regex, nome);
         }
     }
-}
+    
+    public class GrafoRedeSocial implements Serializable {
+        private Map<Pessoa, List<Pessoa>> amizades;
+    
+        public GrafoRedeSocial() {
+            amizades = new HashMap<>();
+        }
+    
+        public void addPerson(Pessoa p) {
+            if (!amizades.containsKey(p)) {
+                amizades.put(p, new ArrayList<>());
+                System.out.println(p.getNome() + " adicionado/a à rede! social");
+            }
+        }
+    
+        public void addAmigos(Pessoa p1, Pessoa p2) {
+            if (!amizades.containsKey(p1)) addPerson(p1);
+            if (!amizades.containsKey(p2)) addPerson(p2);
+        
+            amizades.get(p1).add(p2);
+            amizades.get(p2).add(p1);
+            System.out.println(p1.getNome() + " e " + p2.getNome() + " agora são amigos!");
+        }
+    
+        public void listarmigos(Pessoa p) {
+            if (amizades.containsKey(p)) {
+                System.out.print("Amigos de " + p.getNome() + ": ");
+                List<Pessoa> friends = amizades.get(p);
+                if (friends.isEmpty()) {
+                    System.out.println("Nenhum amigo ainda");
+                } else {
+                    for (Pessoa amigo : friends) {
+                        System.out.print(amigo.getNome() + " | ");
+                    }
+                    System.out.println();
+                }
+            }
+        }   
+    }
+}  
