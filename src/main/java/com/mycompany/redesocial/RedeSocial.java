@@ -34,6 +34,7 @@ public class RedeSocial {
             return email;
         }
     
+        @Override
         public String toString() {
             return nome + " (" + email + ")";
         }
@@ -48,9 +49,9 @@ public class RedeSocial {
             return matcher.matches();
         }
     
-        /*public static boolean ValidarNome(String nome) {
+        public static boolean ValidarNome(String nome) {
             String regex = "^[A-Za-zÀ-ÿ ]+$";
             return Pattern.matches(regex, nome);
-        }*/
+        }
     }
 }
