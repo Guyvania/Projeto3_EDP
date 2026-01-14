@@ -112,5 +112,24 @@ public class RedeSocial {
                 System.out.println();
             }
         }
+    
+        public void salvarFicheiro(String filename) throws IOException {
+            FileOutputStream fos = new FileOutputStream(filename);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(this);
+            oos.close();
+            fos.close();
+            System.out.println("\n Rede salva em: " + filename);
+        }
+    
+        public static GrafoRedeSocial recarregarFicheiro(String filename) throws IOException, ClassNotFoundException {
+            FileInputStream fis = new FileInputStream(filename);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+            GrafoRedeSocial graph = (GrafoRedeSocial) ois.readObject();
+            ois.close();
+            fis.close();
+            System.out.println("\n Rede carregada de: " + filename);
+            return graph;
+        }
     }
 }  
